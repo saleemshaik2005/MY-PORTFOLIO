@@ -46,6 +46,12 @@
     line-height: 1.6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    /* Warm cream pointer with a cocoa outline and caramel accent. */
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5v17l4.6-4.3 3.1 6.3 3-1.5-3.2-6.1 6.5-.5L4 2.5z' fill='%23F5ECDA' stroke='%23442D1C' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='18.5' cy='5' r='2' fill='%2384592B'/%3E%3C/svg%3E") 4 3, auto;
+  }
+
+  a, button, [role="button"], input[type="submit"], input[type="button"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5v17l4.6-4.3 3.1 6.3 3-1.5-3.2-6.1 6.5-.5L4 2.5z' fill='%23E8D1A7' stroke='%23743014' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='18.5' cy='5' r='2' fill='%23743014'/%3E%3C/svg%3E") 4 3, pointer;
   }
 
   h1, h2, h3, h4, h5 {
@@ -149,15 +155,13 @@
 .pill:hover {
   background-color: var(--cream);
   border-color: var(--caramel);
-  transform: translateY(-1px);
 }
 
-/* Card Hover Animation */
+/* Cards can respond to hover without lifting like a button. */
 .card-hover {
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+  transition: box-shadow 0.35s ease, border-color 0.3s ease;
 }
 .card-hover:hover {
-  transform: translateY(-6px);
   box-shadow: 0 20px 48px -10px rgba(68, 45, 28, 0.16);
   border-color: var(--caramel);
 }
@@ -229,8 +233,8 @@
 
 #experience { background: linear-gradient(145deg,#F1E2C6,#F8F1E4 56%,#E8D1A7); }
 .experience-list { display: grid; gap: 1rem; max-width: 58rem; margin: 0 auto; }
-.experience-card { display: grid; grid-template-columns: 12rem 1fr; gap: 1.7rem; padding: 1.7rem; border: 1px solid var(--cream-dark); border-left: 5px solid var(--caramel); border-radius: 1.25rem; background: rgba(250,244,232,.94); box-shadow: var(--shadow-soft); transition: transform .25s ease, box-shadow .25s ease; }
-.experience-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(68,45,28,.16); }
+.experience-card { display: grid; grid-template-columns: 12rem 1fr; gap: 1.7rem; padding: 1.7rem; border: 1px solid var(--cream-dark); border-left: 5px solid var(--caramel); border-radius: 1.25rem; background: rgba(250,244,232,.94); box-shadow: var(--shadow-soft); transition: box-shadow .25s ease, border-color .25s ease; }
+.experience-card:hover { box-shadow: 0 16px 36px rgba(68,45,28,.16); }
 .experience-date { align-self: start; color: var(--wine); font: 700 .76rem/1.55 'Outfit', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
 .experience-role { margin: 0 0 .3rem; color: var(--cocoa); font: 700 1.4rem/1.2 'Playfair Display', Georgia, serif; }
 .experience-org { margin-bottom: .8rem; color: var(--caramel); font-size: .9rem; font-weight: 750; }
@@ -242,8 +246,8 @@
 #achievements .section-heading .eyebrow { color: var(--olive); }
 #achievements .section-intro { color: rgba(245,236,218,.76); }
 .achievement-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
-.achievement-card { display: flex; min-height: 17rem; flex-direction: column; padding: 1.45rem; border: 1px solid rgba(232,209,167,.22); border-radius: 1.3rem; background: linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)); box-shadow: 0 16px 38px rgba(24,13,7,.2); transition: transform .25s ease,border-color .25s ease; }
-.achievement-card:hover { transform: translateY(-5px); border-color: var(--olive); }
+.achievement-card { display: flex; min-height: 17rem; flex-direction: column; padding: 1.45rem; border: 1px solid rgba(232,209,167,.22); border-radius: 1.3rem; background: linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)); box-shadow: 0 16px 38px rgba(24,13,7,.2); transition: border-color .25s ease; }
+.achievement-card:hover { border-color: var(--olive); }
 .achievement-card .pill { align-self: flex-start; margin-bottom: 1rem; background: rgba(157,145,103,.17); border-color: rgba(157,145,103,.45); color: var(--cream); }
 .achievement-title { margin: 0 0 .7rem; color: var(--cream-light); font: 700 1.25rem/1.2 'Playfair Display',Georgia,serif; }
 .achievement-org,.achievement-date { color: rgba(245,236,218,.7); font-size: .78rem; }

@@ -65,7 +65,7 @@ const slides = project.screenshots && project.screenshots.length > 0
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="w-8 h-8 rounded-full bg-[#743014] text-[#F5ECDA] flex items-center justify-center hover:bg-[#56230E] shadow-sm hover:scale-110 transition-all active:scale-95 cursor-pointer"
+          class="w-8 h-8 rounded-full bg-[#743014] text-[#F5ECDA] flex items-center justify-center hover:bg-[#56230E] shadow-sm transition-colors cursor-pointer"
           title="Launch Live App"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -78,7 +78,7 @@ const slides = project.screenshots && project.screenshots.length > 0
           href={project.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="w-8 h-8 rounded-full bg-[#442D1C] text-[#E8D1A7] flex items-center justify-center hover:bg-[#2A1B11] shadow-sm hover:scale-110 transition-all active:scale-95 cursor-pointer"
+          class="w-8 h-8 rounded-full bg-[#442D1C] text-[#E8D1A7] flex items-center justify-center hover:bg-[#2A1B11] shadow-sm transition-colors cursor-pointer"
           title="View GitHub Repository"
         >
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -162,7 +162,7 @@ const slides = project.screenshots && project.screenshots.length > 0
       <div class="flex flex-wrap gap-1.5 mb-4">
         {project.stack.map(tech => (
           <span
-            class="pill py-0.5 px-2.5 text-[11px] font-semibold rounded-full transition-all hover:scale-105"
+            class="pill py-0.5 px-2.5 text-[11px] font-semibold rounded-full"
             style="background: rgba(68, 45, 28, 0.08); color: #84592B; border: 1px solid rgba(132, 89, 43, 0.25);"
           >
             {tech}

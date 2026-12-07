@@ -116,11 +116,11 @@ const contactCards = [
           rel={card.id === 'email' ? '' : 'noopener noreferrer'}
           data-card-id={card.id}
           data-card-email={card.id === 'email' ? card.handle : ''}
-          class="contact-card flex flex-col items-center gap-3 p-6 rounded-2xl border transition-all duration-300 group hover:-translate-y-1 cursor-pointer"
+          class="contact-card flex flex-col items-center gap-3 p-6 rounded-2xl border transition-all duration-300 group cursor-pointer"
           style="background: rgba(232, 209, 167, 0.05); border-color: rgba(232, 209, 167, 0.12);"
         >
           <div
-            class="w-12 h-12 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110"
+            class="w-12 h-12 rounded-xl flex items-center justify-center"
             style="background: rgba(232, 209, 167, 0.08);"
           >
             <svg class="w-5 h-5 text-[#9D9167]" fill="currentColor" viewBox="0 0 24 24" set:html={card.icon} />
