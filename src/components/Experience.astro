@@ -1,0 +1,30 @@
+---
+import { portfolioData } from '../data/portfolioData';
+
+const experiences = portfolioData.experiences ?? [];
+---
+
+{experiences.length > 0 && (
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Experience</p>
+        <h2>Learning by doing</h2>
+        <p class="section-intro">Applied work where analysis, modeling, and clear reporting meet practical use.</p>
+      </div>
+      <div class="experience-list">
+        {experiences.map((item) => (
+          <article class="experience-card">
+            <div class="experience-date">{item.period}{item.location ? <><br />{item.location}</> : null}</div>
+            <div>
+              <h3 class="experience-role">{item.role}</h3>
+              <div class="experience-org">{item.organization}</div>
+              <p class="experience-summary">{item.summary}</p>
+              <ul>{item.highlights.map((highlight) => <li>{highlight}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

@@ -1,49 +1,19 @@
 ---
-// Projects.astro
 import ProjectCard from './ProjectCard.astro';
 import { portfolioData } from '../data/portfolioData';
 
 const { projects } = portfolioData;
 ---
 
-<section id="projects" class="py-20 md:py-28 border-b border-[#E8D1A7] bg-[#F5ECDA] relative overflow-hidden">
-  <!-- Subtle ambient glows (Tanmayi Style) -->
-  <div class="absolute top-0 right-0 w-96 h-96 rounded-full opacity-20 pointer-events-none bg-[#84592B] blur-3xl -z-10"></div>
-  <div class="absolute bottom-0 left-0 w-96 h-96 rounded-full opacity-15 pointer-events-none bg-[#743014] blur-3xl -z-10"></div>
-
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
-      <div>
-        <div class="section-eyebrow mb-3 text-[#84592B] flex items-center gap-2">
-          <span class="w-8 h-px bg-[#84592B] inline-block"></span>
-          <span>02 // Selected Projects</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter text-[#442D1C] leading-none">
-          Selected <span class="font-display italic font-normal text-[#743014]">Projects</span>
-        </h2>
-        <p class="mt-4 text-sm sm:text-base text-[#74563E] max-w-xl leading-relaxed">
-          Verifiable software systems, intelligent inspection pipelines, and machine learning models built with full architectural transparency.
-        </p>
-      </div>
-
-      <a
-        href="https://github.com/saleemshaik2005"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 self-start md:self-end px-6 py-3 rounded-full text-xs sm:text-sm font-bold tracking-wide bg-[#442D1C] text-[#E8D1A7] hover:bg-[#743014] transition-all shadow-autumn active:scale-95"
-      >
-        <span>View All on GitHub</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-        </svg>
-      </a>
+<section id="projects" class="section projects-section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Selected work</p>
+      <h2>Projects built around real problems</h2>
+      <p class="section-intro">A small selection of data, AI, and software projects. Each card describes my contribution, what I measured, and what still needs testing.</p>
     </div>
-
-    <!-- 2-Column Responsive Grid (Tanmayi Style) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-      {projects.map((project) => (
-        <ProjectCard project={project} />
-      ))}
+    <div class="project-grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
     </div>
   </div>
 </section>

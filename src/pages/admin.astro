@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/admin.css';
+---
+
+<BaseLayout title="Portfolio editor | Shaik Saleem" description="Private content editor for Shaik Saleem's portfolio." noindex={true}>
+  <main class="admin-page">
+    <div class="admin-wrap">
+      <div class="admin-top">
+        <span class="admin-brand">PORTFOLIO STUDIO</span>
+        <a href="/">← View public portfolio</a>
+      </div>
+      <p class="eyebrow">Owner access</p>
+      <h1 class="admin-title">Update your portfolio</h1>
+      <p class="admin-lead">Manage your profile, projects, achievements, coursework, and certificates here. Saving creates a content-only commit to your portfolio repository; Vercel then rebuilds the public site.</p>
+      <div class="admin-notice">This editor is password protected. Your GitHub write token stays on the server. Public visitors cannot save changes.</div>
+
+      <section class="admin-panel" id="login-panel">
+        <h2>Sign in</h2>
+        <p>Enter your private editor password to continue.</p>
+        <form class="admin-form" id="login-form">
+          <label class="admin-label" for="admin-password">Editor password
+            <input class="admin-input" id="admin-password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <div class="admin-actions"><button class="admin-button" id="login-button" type="submit">Open editor</button></div>
+          <div class="admin-status" id="login-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="admin-hidden" id="editor-panel" aria-label="Portfolio content editor">
+        <div class="admin-toolbar">
+          <nav class="admin-tabs" id="editor-tabs" aria-label="Content sections"></nav>
+          <div class="admin-actions">
+            <button class="admin-button admin-button-secondary" id="backup-button" type="button">Download backup</button>
+            <button class="admin-button admin-button-secondary" id="logout-button" type="button">Sign out</button>
+            <button class="admin-button" id="save-button" type="button">Save and publish</button>
+          </div>
+        </div>
+        <div class="admin-status" id="editor-status" role="status" aria-live="polite"></div>
+        <div class="admin-panel" id="section-editor"></div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  type FieldSpec = { key: string; label: string; kind?: 'text' | 'long' | 'list' | 'pairs'; wide?: boolean; help?: string };
+  type SectionSpec = { key: string; label: string; kind: 'object' | 'list'; fields: FieldSpec[]; addLabel?: string };
+
+  const sections: SectionSpec[] = [
+    { key: 'personal', label: 'Profile', kind: 'object', fields: [
+      { key: 'name', label: 'Name' }, { key: 'initials', label: 'Initials' }, { key: 'roleTitle', label: 'Headline' }, { key: 'institution', label: 'Institution' }, { key: 'location', label: 'Location' },
+      { key: 'degree', label: 'Degree' }, { key: 'semester', label: 'Current semester' }, { key: 'cgpa', label: 'CGPA' }, { key: 'studyPeriod', label: 'Study period' },
+      { key: 'availabilityStatus', label: 'Availability' }, { key: 'email', label: 'Contact email' }, { key: 'resumePdfUrl', label: 'Resume link' },
+      { key: 'shortBio', label: 'Short introduction', kind: 'long', wide: true }, { key: 'aboutStory', label: 'About section', kind: 'long', wide: true },
+      { key: 'philosophy', label: 'Personal approach', kind: 'long', wide: true }, { key: 'readingNote', label: 'Interests note', kind: 'long', wide: true },
+      { key: 'currentFocus', label: 'Current focus (one per line)', kind: 'list', wide: true },
+    ] },
+    { key: 'projects', label: 'Projects', kind: 'list', addLabel: 'Add project', fields: [
+      { key: 'id', label: 'Short ID', help: 'Letters, numbers, and hyphens.' }, { key: 'title', label: 'Project name' }, { key: 'category', label: 'Category' }, { key: 'status', label: 'Status' },
+      { key: 'badge', label: 'Highlight label' }, { key: 'tagline', label: 'One-line summary', kind: 'long', wide: true }, { key: 'problem', label: 'Problem', kind: 'long', wide: true },
+      { key: 'myContribution', label: 'What you did', kind: 'long', wide: true }, { key: 'stack', label: 'Tools (one per line)', kind: 'list', wide: true },
+      { key: 'dataSources', label: 'Data or inputs', kind: 'long', wide: true }, { key: 'metricsOrOutcomes', label: 'Results', kind: 'long', wide: true },
+      { key: 'limitations', label: 'Limitations / what is not measured', kind: 'long', wide: true }, { key: 'keyTakeaways', label: 'What you learned', kind: 'long', wide: true },
+      { key: 'githubUrl', label: 'GitHub link' }, { key: 'liveUrl', label: 'Live demo link' }, { key: 'image', label: 'Project image path' },
+    ] },
+    { key: 'achievements', label: 'Achievements', kind: 'list', addLabel: 'Add achievement', fields: [
+      { key: 'id', label: 'Short ID' }, { key: 'title', label: 'Title' }, { key: 'category', label: 'Category' }, { key: 'date', label: 'Date' },
+      { key: 'organization', label: 'Organizer / issuer' }, { key: 'role', label: 'Your role' }, { key: 'description', label: 'What happened', kind: 'long', wide: true }, { key: 'url', label: 'Certificate or event link', wide: true },
+    ] },
+    { key: 'experiences', label: 'Experience', kind: 'list', addLabel: 'Add experience', fields: [
+      { key: 'id', label: 'Short ID' }, { key: 'role', label: 'Role' }, { key: 'organization', label: 'Organization' }, { key: 'period', label: 'Dates' }, { key: 'location', label: 'Location' },
+      { key: 'summary', label: 'Summary', kind: 'long', wide: true }, { key: 'highlights', label: 'Contributions (one per line)', kind: 'list', wide: true },
+    ] },
+    { key: 'educationHistory', label: 'Education', kind: 'list', addLabel: 'Add education item', fields: [
+      { key: 'institution', label: 'Institution' }, { key: 'degreeOrQualification', label: 'Degree / qualification' }, { key: 'location', label: 'Location' }, { key: 'period', label: 'Dates' }, { key: 'scoreOrDetail', label: 'Score / detail' }, { key: 'notes', label: 'Notes', kind: 'long', wide: true },
+    ] },
+    { key: 'relevantCoursework', label: 'Coursework', kind: 'list', addLabel: 'Add course', fields: [
+      { key: 'title', label: 'Course' }, { key: 'courseCode', label: 'Course code' }, { key: 'semester', label: 'Semester' }, { key: 'status', label: 'Status' }, { key: 'focus', label: 'Focus', kind: 'long', wide: true },
+    ] },
+    { key: 'certifications', label: 'Certificates', kind: 'list', addLabel: 'Add certificate', fields: [
+      { key: 'title', label: 'Certificate / course' }, { key: 'issuer', label: 'Issuer' }, { key: 'date', label: 'Date' }, { key: 'category', label: 'Category' }, { key: 'type', label: 'Type' }, { key: 'credentialUrl', label: 'Verification link', wide: true }, { key: 'highlight', label: 'Note', kind: 'long', wide: true },
+    ] },
+    { key: 'readingList', label: 'Reading', kind: 'list', addLabel: 'Add book', fields: [
+      { key: 'title', label: 'Book title' }, { key: 'author', label: 'Author' }, { key: 'status', label: 'Status' }, { key: 'note', label: 'Note', kind: 'long', wide: true },
+    ] },
+    { key: 'skillCategories', label: 'Skills', kind: 'list', addLabel: 'Add skill group', fields: [
+      { key: 'name', label: 'Group name' }, { key: 'description', label: 'Description', kind: 'long', wide: true }, { key: 'skills', label: 'Skills and evidence (one per line, Name | Evidence)', kind: 'pairs', wide: true },
+    ] },
+    { key: 'quickFacts', label: 'Quick facts', kind: 'list', addLabel: 'Add quick fact', fields: [
+      { key: 'label', label: 'Label' }, { key: 'value', label: 'Value' }, { key: 'detail', label: 'Detail', kind: 'long', wide: true },
+    ] },
+    { key: 'socials', label: 'Social links', kind: 'list', addLabel: 'Add social link', fields: [
+      { key: 'name', label: 'Platform' }, { key: 'handle', label: 'Display name' }, { key: 'url', label: 'Profile URL' }, { key: 'icon', label: 'Icon key' },
+    ] },
+  ];
+
+  const loginPanel = document.getElementById('login-panel') as HTMLElement;
+  const loginForm = document.getElementById('login-form') as HTMLFormElement;
+  const loginButton = document.getElementById('login-button') as HTMLButtonElement;
+  const loginStatus = document.getElementById('login-status') as HTMLElement;
+  const editorPanel = document.getElementById('editor-panel') as HTMLElement;
+  const tabs = document.getElementById('editor-tabs') as HTMLElement;
+  const sectionEditor = document.getElementById('section-editor') as HTMLElement;
+  const editorStatus = document.getElementById('editor-status') as HTMLElement;
+  const saveButton = document.getElementById('save-button') as HTMLButtonElement;
+  const logoutButton = document.getElementById('logout-button') as HTMLButtonElement;
+  const backupButton = document.getElementById('backup-button') as HTMLButtonElement;
+  let content: Record<string, any> | null = null;
+  let currentSection = 'personal';
+
+  function announce(target: HTMLElement, message: string, error = false) {
+    target.textContent = message;
+    target.classList.toggle('error', error);
+  }
+  function makeButton(label: string, className: string, click: () => void) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = className; button.textContent = label; button.addEventListener('click', click);
+    return button;
+  }
+  function displayValue(item: any, field: FieldSpec) {
+    const value = item?.[field.key];
+    if (field.kind === 'list') return Array.isArray(value) ? value.join('\n') : '';
+    if (field.kind === 'pairs') return Array.isArray(value) ? value.map((pair: any) => `${pair.name ?? ''} | ${pair.levelEvidence ?? ''}`).join('\n') : '';
+    return value == null ? '' : String(value);
+  }
+  function storeValue(item: any, field: FieldSpec, value: string) {
+    if (field.kind === 'list') item[field.key] = value.split('\n').map((line) => line.trim()).filter(Boolean);
+    else if (field.kind === 'pairs') item[field.key] = value.split('\n').map((line) => {
+      const [name, ...rest] = line.split('|');
+      return { name: name.trim(), levelEvidence: rest.join('|').trim() };
+    }).filter((pair) => pair.name);
+    else item[field.key] = value;
+  }
+  function addField(parent: HTMLElement, item: any, field: FieldSpec) {
+    const label = document.createElement('label');
+    label.className = `admin-label${field.wide ? ' admin-field-wide' : ''}`;
+    label.append(document.createTextNode(field.label));
+    const control = document.createElement(field.kind === 'long' || field.kind === 'list' || field.kind === 'pairs' ? 'textarea' : 'input');
+    control.className = field.kind === 'long' || field.kind === 'list' || field.kind === 'pairs' ? 'admin-textarea' : 'admin-input';
+    if (control instanceof HTMLInputElement) control.type = 'text';
+    if (control instanceof HTMLTextAreaElement && field.kind === 'list') control.rows = 4;
+    control.value = displayValue(item, field);
+    control.addEventListener('input', () => storeValue(item, field, control.value));
+    label.append(control);
+    if (field.help) { const help = document.createElement('small'); help.className = 'admin-help'; help.textContent = field.help; label.append(help); }
+    parent.append(label);
+  }
+  function blankItem(key: string) {
+    const defaults: Record<string, any> = {
+      projects: { id: '', title: '', tagline: '', category: '', status: 'In progress', problem: '', myContribution: '', stack: [], metricsOrOutcomes: '', limitations: '', keyTakeaways: '', githubUrl: '', liveUrl: '', image: '' },
+      achievements: { id: '', title: '', category: 'Achievement', date: '', organization: '', role: '', description: '', url: '' },
+      experiences: { id: '', role: '', organization: '', period: '', location: '', summary: '', highlights: [] },
+      educationHistory: { institution: '', degreeOrQualification: '', location: '', period: '', scoreOrDetail: '', notes: '' },
+      relevantCoursework: { title: '', courseCode: '', semester: '', status: 'Completed', focus: '' },
+      certifications: { title: '', issuer: '', date: '', category: '', credentialUrl: '', type: '', highlight: '' },
+      readingList: { title: '', author: '', status: 'Reading', note: '' },
+      skillCategories: { name: '', description: '', skills: [] },
+      quickFacts: { label: '', value: '', detail: '' },
+      socials: { name: '', handle: '', url: '', icon: '' },
+    };
+    return structuredClone(defaults[key] ?? {});
+  }
+  function renderSection() {
+    if (!content) return;
+    const spec = sections.find((item) => item.key === currentSection) ?? sections[0];
+    sectionEditor.replaceChildren();
+    const heading = document.createElement('h2'); heading.textContent = spec.label; sectionEditor.append(heading);
+    const intro = document.createElement('p'); intro.textContent = 'Changes are saved as portfolio content and published through the connected GitHub and Vercel workflow.'; sectionEditor.append(intro);
+    if (spec.kind === 'object') {
+      const fields = document.createElement('div'); fields.className = 'admin-fields';
+      spec.fields.forEach((field) => addField(fields, content?.[spec.key], field));
+      sectionEditor.append(fields);
+      return;
+    }
+    if (!Array.isArray(content[spec.key])) content[spec.key] = [];
+    const items = document.createElement('div'); items.className = 'admin-items';
+    content[spec.key].forEach((item: any, index: number) => {
+      const card = document.createElement('article'); card.className = 'admin-item';
+      const head = document.createElement('div'); head.className = 'admin-item-head';
+      const title = document.createElement('strong'); title.textContent = item.title || item.name || item.role || `Item ${index + 1}`; head.append(title);
+      const remove = makeButton('Remove', 'admin-button admin-button-danger', () => { content?.[spec.key].splice(index, 1); renderSection(); });
+      head.append(remove); card.append(head);
+      const fields = document.createElement('div'); fields.className = 'admin-fields';
+      spec.fields.forEach((field) => addField(fields, item, field));
+      card.append(fields); items.append(card);
+    });
+    sectionEditor.append(items);
+    sectionEditor.append(makeButton(spec.addLabel ?? 'Add item', 'admin-button admin-button-secondary admin-add', () => { content?.[spec.key].push(blankItem(spec.key)); renderSection(); }));
+  }
+  function renderTabs() {
+    tabs.replaceChildren();
+    sections.forEach((spec) => {
+      const button = makeButton(spec.label, 'admin-tab', () => { currentSection = spec.key; renderTabs(); renderSection(); });
+      button.setAttribute('aria-selected', String(currentSection === spec.key));
+      tabs.append(button);
+    });
+  }
+  async function loadContent() {
+    const response = await fetch('/api/admin/content', { credentials: 'same-origin', cache: 'no-store' });
+    if (!response.ok) throw new Error((await response.json().catch(() => ({}))).error || 'Unable to load portfolio content.');
+    content = await response.json();
+    loginPanel.classList.add('admin-hidden'); editorPanel.classList.remove('admin-hidden');
+    renderTabs(); renderSection();
+  }
+  loginForm.addEventListener('submit', async (event) => {
+    event.preventDefault(); loginButton.disabled = true; announce(loginStatus, 'Checking access…');
+    const password = (document.getElementById('admin-password') as HTMLInputElement).value;
+    try {
+      const response = await fetch('/api/admin/auth', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
+      if (!response.ok) throw new Error((await response.json().catch(() => ({}))).error || 'Sign-in failed.');
+      await loadContent(); announce(editorStatus, 'Signed in. Select a section to edit.');
+    } catch (error) { announce(loginStatus, error instanceof Error ? error.message : 'Unable to sign in.', true); }
+    finally { loginButton.disabled = false; }
+  });
+  saveButton.addEventListener('click', async () => {
+    if (!content) return;
+    saveButton.disabled = true; announce(editorStatus, 'Saving content to GitHub…');
+    try {
+      const response = await fetch('/api/admin/content', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(content) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Save failed.');
+      announce(editorStatus, `Saved in commit ${String(result.commit ?? '').slice(0, 7)}. Vercel will publish it after its build finishes.`);
+    } catch (error) { announce(editorStatus, error instanceof Error ? error.message : 'Save failed.', true); }
+    finally { saveButton.disabled = false; }
+  });
+  logoutButton.addEventListener('click', async () => {
+    await fetch('/api/admin/auth', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' } }).catch(() => {});
+    content = null; editorPanel.classList.add('admin-hidden'); loginPanel.classList.remove('admin-hidden');
+    loginForm.reset(); announce(loginStatus, 'Signed out.');
+  });
+  backupButton.addEventListener('click', () => {
+    if (!content) return;
+    const blob = new Blob([JSON.stringify(content, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob); const link = document.createElement('a');
+    link.href = url; link.download = 'portfolio-content-backup.json'; link.click(); URL.revokeObjectURL(url);
+  });
+  loadContent().catch(() => { /* Authentication is required before content is returned. */ });
+</script>
