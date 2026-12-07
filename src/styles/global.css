@@ -47,11 +47,11 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     /* Warm cream pointer with a cocoa outline and caramel accent. */
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5v17l4.6-4.3 3.1 6.3 3-1.5-3.2-6.1 6.5-.5L4 2.5z' fill='%23F5ECDA' stroke='%23442D1C' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='18.5' cy='5' r='2' fill='%2384592B'/%3E%3C/svg%3E") 4 3, auto;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5v17l4.6-4.3 3.1 6.3 3-1.5-3.2-6.1 6.5-.5L4 2.5z' fill='%23F5ECDA' stroke='%23442D1C' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto;
   }
 
   a, button, [role="button"], input[type="submit"], input[type="button"] {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5v17l4.6-4.3 3.1 6.3 3-1.5-3.2-6.1 6.5-.5L4 2.5z' fill='%23E8D1A7' stroke='%23743014' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='18.5' cy='5' r='2' fill='%23743014'/%3E%3C/svg%3E") 4 3, pointer;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5v17l4.6-4.3 3.1 6.3 3-1.5-3.2-6.1 6.5-.5L4 2.5z' fill='%23E8D1A7' stroke='%23743014' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer;
   }
 
   h1, h2, h3, h4, h5 {
