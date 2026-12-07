@@ -132,7 +132,7 @@ const leetcode = socials.find((social) => social.name === 'LeetCode');
               <span class="text-xs text-[#9D9167] group-hover:translate-x-0.5 transition-transform">↗</span>
             </div>
             <div class="text-[10px] font-semibold uppercase tracking-wider text-[#D4BC8E] font-mono">
-              {leetcode?.handle ?? 'LeetCode'}
+              {portfolioData.quickFacts.find(fact => fact.label === 'LeetCode')?.value ?? leetcode?.handle}
             </div>
           </a>
 

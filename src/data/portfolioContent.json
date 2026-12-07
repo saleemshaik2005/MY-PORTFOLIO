@@ -60,6 +60,11 @@
       "label": "Current CGPA",
       "value": "8.17 / 10",
       "detail": "Current academic standing"
+    },
+    {
+      "label": "LeetCode",
+      "value": "82 problems solved",
+      "detail": "46 easy · 34 medium · 2 hard · Dec 2026"
     }
   ],
   "socials": [
@@ -216,8 +221,21 @@
       "keyTakeaways": "Connected data analysis and financial modeling to a practical sustainability workflow for smaller businesses.",
       "githubUrl": "",
       "liveUrl": "https://ecoproof-gray.vercel.app/",
-      "image": "",
-      "screenshots": []
+      "image": "/images/projects/ecoproof-home.png",
+      "screenshots": [
+        {
+          "url": "/images/projects/ecoproof-home.png",
+          "caption": "EcoProof homepage with the sample foundry’s bill and carbon estimates"
+        },
+        {
+          "url": "/images/projects/ecoproof-lenders.png",
+          "caption": "Lender view with bill evidence and a sample loan summary"
+        },
+        {
+          "url": "/images/projects/ecoproof-buyers.png",
+          "caption": "Buyer view with a supplier carbon statement and CBAM estimate"
+        }
+      ]
     },
     {
       "id": "cbit-lost-found-ai",
