@@ -1,19 +1,19 @@
-.admin-page { min-height: 100vh; padding: 38px 0 70px; background: #eef4f2; }
+.admin-page { min-height: 100vh; padding: 38px 0 70px; background: var(--cream-light); }
 .admin-wrap { width: min(1050px, calc(100% - 32px)); margin: 0 auto; }
 .admin-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
 .admin-top a { color: var(--teal-deep); font-weight: 750; text-decoration: none; }
 .admin-brand { color: var(--ink); font-size: .86rem; font-weight: 850; }
 .admin-title { margin-bottom: 8px; font-size: clamp(2rem,5vw,3.1rem); }
 .admin-lead { max-width: 720px; color: var(--muted); }
-.admin-notice { margin: 22px 0; padding: 15px 17px; border: 1px solid #c5dfd8; border-radius: 14px; background: #e2f2ed; color: #174e47; font-size: .88rem; }
-.admin-panel { padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: var(--shadow); }
+.admin-notice { margin: 22px 0; padding: 15px 17px; border: 1px solid var(--cream-dark); border-radius: 14px; background: #F1E2C6; color: var(--cocoa); font-size: .88rem; }
+.admin-panel { padding: 26px; border: 1px solid var(--cream-dark); border-radius: 22px; background: var(--bg-card); box-shadow: var(--shadow); }
 .admin-panel h2 { margin-bottom: 9px; font-size: 1.35rem; }
 .admin-panel p { color: var(--muted); }
 .admin-form { display: grid; max-width: 480px; gap: 14px; }
 .admin-label { display: grid; gap: 6px; color: var(--ink-soft); font-size: .83rem; font-weight: 750; }
 .admin-input, .admin-textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); font: inherit; }
 .admin-textarea { min-height: 108px; resize: vertical; }
-.admin-input:focus, .admin-textarea:focus { border-color: var(--teal); outline: 2px solid rgba(8,126,114,.16); }
+.admin-input:focus, .admin-textarea:focus { border-color: var(--teal); outline: 2px solid rgba(132,89,43,.2); }
 .admin-button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 0 15px; border: 0; border-radius: 10px; background: var(--teal); color: white; cursor: pointer; font: inherit; font-size: .84rem; font-weight: 800; }
 .admin-button:hover { background: var(--teal-deep); }
 .admin-button:disabled { cursor: wait; opacity: .62; }
